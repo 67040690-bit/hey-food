@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Noto Sans Thai", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Noto Sans Thai", "Fredoka", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #FFFDF7;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FFF8EC;
+  --color-border-warm: #EAE0CE;
+  --color-ink: #3F2E1E;
+  --color-ink-muted: #76614D;
+  --color-leaf: #16A34A;
+  --color-leaf-dark: #15803D;
+  --color-leaf-soft: #DCFCE7;
+  --color-sun: #D97706;
+  --color-sun-soft: #FEF3C7;
+  --color-tomato: #E11D48;
+  --color-tomato-soft: #FFE4E6;
+  --color-sky: #0284C7;
+  --color-sky-soft: #E0F2FE;
+  --color-soil: #854D0E;
+  --color-soil-soft: #F3E6D3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes farm-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-4deg) scale(1.03); }
+  75% { transform: rotate(4deg) scale(1.03); }
+}
+
+@keyframes farm-bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes farm-pop-in {
+  0% { transform: scale(0.94) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes farm-toast-in {
+  0% { transform: translateY(-10px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes farm-steam {
+  0% { transform: translateY(2px); opacity: 0.25; }
+  50% { transform: translateY(-6px); opacity: 0.75; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+
+@keyframes farm-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-farm-wobble {
+  animation: farm-wobble 1.6s ease-in-out infinite;
+}
+
+.animate-farm-bounce-soft {
+  animation: farm-bounce-soft 1.4s ease-in-out infinite;
+}
+
+.animate-farm-pop-in {
+  animation: farm-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-farm-toast-in {
+  animation: farm-toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-farm-steam {
+  animation: farm-steam 1.2s ease-in-out infinite;
+}
+
+.animate-farm-shake {
+  animation: farm-shake 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-farm-wobble,
+  .animate-farm-bounce-soft,
+  .animate-farm-pop-in,
+  .animate-farm-toast-in,
+  .animate-farm-steam,
+  .animate-farm-shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}
